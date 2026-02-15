@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Khaabo Food Delivery</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#2d0b59;
+color:white;
+}
+
+header{
+background:#4b0082;
+padding:15px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.search{
+text-align:center;
+padding:15px;
+}
+
+.search input{
+width:60%;
+padding:10px;
+border:none;
+border-radius:5px;
+font-size:16px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:#3d1a6b;
+margin:15px;
+padding:15px;
+width:220px;
+border-radius:10px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:140px;
+border-radius:10px;
+object-fit:cover;
+}
+
+button{
+background:#9b59b6;
+color:white;
+border:none;
+padding:10px;
+margin-top:8px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#8e44ad;
+}
+
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:250px;
+height:100%;
+background:#1a0033;
+padding:15px;
+overflow:auto;
+}
+
+@media(max-width:700px){
+.cart{
+position:relative;
+width:100%;
+height:auto;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Khaabo ?? Food Delivery
+</header>
+
+<div class="search">
+
+<input type="text" id="search" placeholder="Search food..." onkeyup="searchFood()">
+
+</div>
+
+<div class="container" id="foodList"></div>
+
+<div class="cart">
+
+<h3>Cart</h3>
+
+<div id="cartItems"></div>
+
+<h4>Total &#8377;<span id="total">0</span></h4>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+
+const foods = [
+
+{
+name:"Burger",
+price:120,
+image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"
+},
+
+{
+name:"Pizza",
+price:250,
+image:"https://images.unsplash.com/photo-1548365328-9f547fb0953d?w=400"
+},
+
+{
+name:"Biryani",
+price:180,
+image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=400"
+},
+
+{
+name:"Dosa",
+price:80,
+image:"https://images.unsplash.com/photo-1630383249896-424e482df921?w=400"
+},
+
+{
+name:"Paneer",
+price:200,
+image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"
+},
+
+{
+name:"Fried Rice",
+price:150,
+image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400"
+}
+
+];
+
+let cart = [];
+
+function loadFoods(){
+
+let list = document.getElementById("foodList");
+
+list.innerHTML="";
+
+foods.forEach((food,index)=>{
+
+list.innerHTML += `
+
+<div class="card">
+
+<img src="${food.image}">
+
+<h3>${food.name}</h3>
+
+<p>&#8377;${food.price}</p>
+
+<button onclick="addToCart(${index})">
+Add to Cart
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addToCart(index){
+
+cart.push(foods[index]);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let cartDiv=document.getElementById("cartItems");
+
+let total=0;
+
+cartDiv.innerHTML="";
+
+cart.forEach(item=>{
+
+cartDiv.innerHTML += `
+<p>${item.name} - &#8377;${item.price}</p>
+`;
+
+total+=item.price;
+
+});
+
+document.getElementById("total").innerText=total;
+
+}
+
+function placeOrder(){
+
+if(cart.length==0){
+
+alert("Cart is empty");
+
+return;
+
+}
+
+alert("Order placed successfully!");
+
+cart=[];
+
+updateCart();
+
+}
+
+function searchFood(){
+
+let value=document.getElementById("search").value.toLowerCase();
+
+let list=document.getElementById("foodList");
+
+list.innerHTML="";
+
+foods.forEach((food,index)=>{
+
+if(food.name.toLowerCase().includes(value)){
+
+list.innerHTML += `
+
+<div class="card">
+
+<img src="${food.image}">
+
+<h3>${food.name}</h3>
+
+<p>&#8377;${food.price}</p>
+
+<button onclick="addToCart(${index})">
+Add to Cart
+</button>
+
+</div>
+
+`;
+
+}
+
+});
+
+}
+
+loadFoods();
+
+</script>
+
+</body>
+</html>
